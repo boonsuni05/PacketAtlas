@@ -1,0 +1,20 @@
+name: Verify PacketAtlas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PACKETATLAS_REQUIRE_TSHARK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+          cache: false
+      - run: sudo apt-get update && sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y tshark
+      - run: python3 fixtures/generate.py && git diff --exit-code -- fixtures
+      - run: go vet ./... && go test -v ./...
+      - run: docker build -t packetatlas:0.1 .
+      - run: docker run --rm --network none packetatlas:0.1
