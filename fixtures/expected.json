@@ -1,0 +1,4 @@
+{
+  "DNS": {"baseline_ms":20,"candidate_ms":400,"delta_ms":380,"baseline_packets":[1,2],"candidate_packets":[1,2]},
+  "TCP": {"baseline_ms":30,"candidate_ms":32,"delta_ms":2,"baseline_packets":[3,4,5],"candidate_packets":[3,4,5]}
+}
