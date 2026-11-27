@@ -14,12 +14,13 @@ import (
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 || args[0] != "compare" {
-		return fmt.Errorf("usage: packetatlas compare --baseline FILE --candidate FILE [--json]")
+		return fmt.Errorf("usage: packetatlas compare --baseline FILE --candidate FILE [--json] [--html PATH]")
 	}
 	fs := flag.NewFlagSet("compare", flag.ContinueOnError)
 	base := fs.String("baseline", "", "saved baseline capture")
 	cand := fs.String("candidate", "", "saved candidate capture")
 	asJSON := fs.Bool("json", false, "write JSON to stdout")
+	htmlPath := fs.String("html", "", "save a self-contained HTML report")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
 	}
@@ -40,6 +41,11 @@ func run(args []string, out io.Writer) error {
 		}
 	}
 	r := atlas.Compare(*base, *cand, builders[0].Exchanges, builders[1].Exchanges)
+	if *htmlPath != "" {
+		if err := report.SaveHTML(*htmlPath, r); err != nil {
+			return err
+		}
+	}
 	if *asJSON {
 		enc := json.NewEncoder(out)
 		enc.SetIndent("", "  ")
