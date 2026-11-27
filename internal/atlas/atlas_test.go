@@ -58,3 +58,18 @@ func TestNoSpeculativeMatch(t *testing.T) {
 		}
 	}
 }
+
+func TestRepeatedCompletedDNSKey(t *testing.T) {
+	var b Builder
+	q := Packet{DNS: true, Number: 1, From: "c", To: "s", ID: "7", Question: "example"}
+	r := q
+	r.Reply, r.From, r.To, r.Number, r.NS = true, "s", "c", 2, 10e6
+	b.Observe(q)
+	b.Observe(r)
+	q.Number, q.NS, r.Number, r.NS = 3, 20e6, 4, 30e6
+	b.Observe(q)
+	b.Observe(r)
+	if len(b.Exchanges) != 2 || b.Exchanges[0].MS == nil || b.Exchanges[1].MS != nil || len(b.Exchanges[1].Packets) != 2 {
+		t.Fatal(b.Exchanges)
+	}
+}

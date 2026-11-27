@@ -81,7 +81,13 @@ func (b *Builder) observeDNS(p Packet) {
 	f := b.dns[id]
 	if !p.Reply {
 		if f == nil || f.closed {
-			f = &flow{e: b.start("DNS", key, "missing response"), initial: true}
+			// After a response, a reused ID and identical question can also be
+			// a delayed duplicate. Preserve the new evidence without timing it.
+			reused := f != nil
+			f = &flow{e: b.start("DNS", key, "missing response"), initial: !reused}
+			if reused {
+				f.e.Note = "reused DNS transaction key; possible delayed duplicate"
+			}
 			b.dns[id] = f
 			f.e.add(p, "query")
 		} else {
