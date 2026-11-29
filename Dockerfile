@@ -2,6 +2,7 @@ FROM golang:1.26-bookworm AS build
 WORKDIR /src
 COPY go.mod main.go ./
 COPY internal ./internal
+COPY fixtures/*.pcap ./fixtures/
 RUN CGO_ENABLED=0 go build -trimpath -o /packetatlas .
 
 FROM debian:bookworm-slim

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PacketAtlas · Capture workspace</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><aside><a class="brand" href="#top"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>PacketAtlas</a>
+<div class="rail-body"><nav aria-label="Workspace"><h2>Workspace</h2><a href="#top" class="navlink active"><span aria-hidden="true">⊞</span> Overview</a><a class="navlink" href="#exchanges"><span aria-hidden="true">≡</span> Exchanges</a></nav>
+<nav aria-label="Demo captures"><h2>Demo captures</h2><div id="presets"></div></nav></div>
+<div class="rail-foot"><i></i> Local session</div></aside>
+<main id="top"><header><span>Workspace <em>/</em> Comparison</span><span class="version">PacketAtlas <em>/</em> v0.1</span></header>
+<div class="canvas"><div class="page-title"><h1>Capture comparison</h1><button id="compare" class="primary">Compare <span aria-hidden="true">↗</span></button></div>
+<div class="files"><label class="file"><span class="fileicon" aria-hidden="true">≋</span><span><small>Baseline</small><strong id="baseline-name">baseline.pcap</strong></span><span class="replace" aria-hidden="true">⇄</span><input aria-label="Choose baseline capture" id="baseline" type="file" accept=".pcap,.pcapng,.cap"></label>
+<label class="file"><span class="fileicon" aria-hidden="true">≋</span><span><small>Candidate</small><strong id="candidate-name">candidate.pcap</strong></span><span class="replace" aria-hidden="true">⇄</span><input aria-label="Choose candidate capture" id="candidate" type="file" accept=".pcap,.pcapng,.cap"></label></div>
+<p id="notice" role="status" aria-live="polite">Reading demo captures…</p>
+<section id="results" hidden><div class="hero"><div class="finding"><small>Timing analysis</small><h2 id="headline"></h2><p id="conclusion"></p></div><div class="chart"><div class="chart-head"><strong>Exchange duration</strong><span>ms</span></div><div id="bars"></div><div class="legend"><i></i> Baseline <i></i> Candidate</div></div></div>
+<section id="exchanges"><div class="section-head"><div><h2>Exchange inspector</h2><p id="count"></p></div><select id="filter" aria-label="Filter exchanges"><option value="all">All exchanges</option><option value="matched">Matched</option><option value="ambiguous">Ambiguous</option><option value="incomplete">Incomplete</option><option value="unmatched">Unmatched</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Exchange</th><th>Baseline</th><th>Candidate</th><th>Delta</th><th>Status</th><th><span class="sr">Evidence</span></th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden></p></div></section></section>
+</div></main>
+<dialog id="evidence" aria-labelledby="detail-title"><div class="dialog-top"><small>Packet evidence</small><button id="close" aria-label="Close packet evidence">×</button></div><h2 id="detail-title"></h2><p class="mono" id="detail-key"></p><div id="detail-body"></div></dialog></body></html>
