@@ -38,15 +38,18 @@ func Read(ctx context.Context, binary, path string, observe func(atlas.Packet)) 
 	if !info.Mode().IsRegular() {
 		return fmt.Errorf("%s: expected a saved capture file", path)
 	}
-	absolute, err := filepath.Abs(path)
+	capture, err := os.Open(path)
 	if err != nil {
 		return err
 	}
-	args := []string{"-n", "-r", absolute, "-Y", "ip && (tcp || (udp && dns && dns.count.queries == 1 && dns.flags.opcode == 0))", "-T", "fields", "-E", "occurrence=f"}
+	defer capture.Close()
+	args := []string{"-n", "-r", "-", "-Y", "ip && (tcp || (udp && dns && dns.count.queries == 1 && dns.flags.opcode == 0))", "-T", "fields", "-E", "occurrence=f"}
 	for _, field := range fields {
 		args = append(args, "-e", field)
 	}
 	cmd := exec.CommandContext(ctx, binary, args...)
+	// Stream bytes through a pipe so TShark needs no access to the capture directory.
+	cmd.Stdin = bufio.NewReader(capture)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	stdout, err := cmd.StdoutPipe()
